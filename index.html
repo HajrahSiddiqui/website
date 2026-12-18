@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#267c76">
   <meta name="description" content="Scrapyard Toronto — a creative, beginner-friendly hackathon for high-school students.">
-  <title>Hajrah Siddiqui</title>
+  <title>Scrapyard Toronto</title>
   <style>
     :root {
       --teal: #267c76;
@@ -111,7 +111,7 @@
 
     h1 span {
       display: block;
-      color: var(--pink);
+      color: var(--yellow);
     }
 
     .hero-subtitle {
@@ -355,11 +355,31 @@
       .nav { gap: 6px; }
       .nav a { padding: 8px 10px; font-size: .8rem; }
       .hero { min-height: 760px; padding-top: 130px; }
+      .star-one { left: 2%; top: 22%; }
+      .star-two { right: 2%; top: 18%; }
+      .star-three { left: 3%; bottom: 5%; }
+      .star-four { right: 3%; bottom: 5%; }
       .about-grid { grid-template-columns: 1fr; gap: 20px; }
       .about-art { min-height: 130px; order: -1; }
       .info-row { grid-template-columns: 1fr; }
       .faq-grid { grid-template-columns: 1fr; }
       .section { padding: 58px 17px; }
+    }
+
+    /* REMOVE THE TOP NAVIGATION AND ALL BUTTONS */
+    .topbar,
+    .nav,
+    .hero-actions,
+    .button {
+      display: none !important;
+    }
+
+    /* REMOVE DECORATIVE EMOJIS AND STICKERS */
+    .sticker,
+    .about-art,
+    .info-card .icon,
+    .global-card .globe {
+      display: none !important;
     }
 
     /* KEEP THE MAIN TITLE AND DATE VISIBLE */
@@ -375,15 +395,32 @@
 
 <body>
   <header class="topbar">
+    <a class="brand" href="#top">TORONTO<br>HACKATHON</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="https://forms.hackclub.com/scrapyard-signup?event=toronto" target="_blank" rel="noreferrer">Sign up ↗</a>
+    </nav>
   </header>
 
   <main id="top">
     <section class="hero">
+      <span class="sticker star-one" aria-hidden="true">✳️</span>
+      <span class="sticker star-two" aria-hidden="true">⭐</span>
+      <span class="sticker star-three" aria-hidden="true">✦</span>
+      <span class="sticker star-four" aria-hidden="true">💥</span>
+
       <div class="hero-inner">
-        <span class="eyebrow">Toronto, Ontario </span>
-        <h1>Hajrah <span> Siddiqui</span></h1>
-        <p class="hero-subtitle">Computer & Electrical Engineering Portfolio</p>
-        
+        <span class="eyebrow">A HACKATHON FOR MAKERS & MISCHIEF</span>
+        <h1>SCRAPYARD <span>TORONTO</span></h1>
+        <p class="hero-subtitle">Build stupid s#!t. Get stupid prizes.</p>
+        <div class="date-strip">TORONTO · MARCH 15–16</div>
+
+        <div class="hero-actions">
+          <a class="button yellow" href="https://forms.hackclub.com/scrapyard-signup?event=toronto" target="_blank" rel="noreferrer">SIGN UP NOW ↗</a>
+          <a class="button pink" href="#about">WHAT IS THIS? ↓</a>
+        </div>
       </div>
     </section>
 
@@ -411,6 +448,37 @@
       </div>
     </section>
 
+    <section class="section teal-section" id="schedule">
+      <div class="section-inner">
+        <h2 class="section-title">WHAT'S HAPPENING?</h2>
+        <p class="section-lead">A full day (and then some) of making, experimenting, learning, and showing off what you built.</p>
+
+        <div class="schedule" aria-label="Event schedule">
+          <div class="schedule-row"><strong>Doors open</strong><span>To be announced</span></div>
+          <div class="schedule-row"><strong>Opening ceremony</strong><span>To be announced</span></div>
+          <div class="schedule-row"><strong>Start building</strong><span>To be announced</span></div>
+          <div class="schedule-row"><strong>Workshops & activities</strong><span>To be announced</span></div>
+          <div class="schedule-row"><strong>Food & hangout time</strong><span>To be announced</span></div>
+          <div class="schedule-row"><strong>Project demos</strong><span>To be announced</span></div>
+          <div class="schedule-row"><strong>Closing ceremony</strong><span>To be announced</span></div>
+        </div>
+
+        <p class="schedule-note">The detailed schedule will be posted closer to the event. Check back for updates!</p>
+      </div>
+    </section>
+
+    <section class="section paper">
+      <div class="section-inner">
+        <h2 class="section-title">CAN'T MAKE IT TO TORONTO?</h2>
+
+        <div class="global-card">
+          <div class="globe" aria-hidden="true">🌎</div>
+          <h3>Find a hackathon near you</h3>
+          <p>Scrapyard events bring makers together in different places. If Toronto doesn't work for you, explore other Hack Club events and find another way to build something cool.</p>
+          <a class="button" href="https://hackathons.hackclub.com/" target="_blank" rel="noreferrer">EXPLORE HACK CLUB EVENTS ↗</a>
+        </div>
+      </div>
+    </section>
 
     <section class="section paper" id="faq" style="padding-top:20px">
       <div class="section-inner">
@@ -437,7 +505,7 @@
   </main>
 
   <footer>
-    <strong>lmaooooo RONTO</strong><br>
+    <strong>SCRAPYARD TORONTO</strong><br>
     Made with ♡ by makers, for makers.
     <div class="tiny">
       <a href="https://hackclub.com/" target="_blank" rel="noreferrer">Hack Club</a> ·
@@ -447,4 +515,5 @@
   </footer>
 </body>
 </html>
+
 
