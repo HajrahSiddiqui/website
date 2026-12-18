@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#267c76">
-  <meta name="description" content="Hajrah Siddiqui — Computer and Electrical Engineering Portfolio.">
-  <title>Hajrah Siddiqui</title>
+  <meta name="description" content="Scrapyard Toronto — a creative, beginner-friendly hackathon for high-school students.">
+  <title>Scrapyard Toronto</title>
 
   <style>
     :root {
@@ -20,13 +20,8 @@
       --shadow: 7px 8px 0 rgba(0,0,0,.17);
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -36,9 +31,7 @@
       overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-    }
+    a { color: inherit; }
 
     .topbar {
       position: absolute;
@@ -57,7 +50,7 @@
       font-weight: 950;
       letter-spacing: .04em;
       text-decoration: none;
-      text-shadow: 2px 2px #ff9fb5;
+      text-shadow: 2px 2px #174e49;
     }
 
     .nav {
@@ -68,13 +61,13 @@
     }
 
     /* ALL BUTTONS: WHITE BACKGROUND, BLACK TEXT */
-    .nav a,
-    .button {
+    .nav a, .button {
       display: inline-block;
       padding: 11px 17px;
       border: 2px solid var(--ink);
       border-radius: 999px;
       background: #ffffff;
+      background-image: none;
       color: #000000;
       text-decoration: none;
       font-weight: 900;
@@ -82,22 +75,20 @@
       transition: transform .15s, box-shadow .15s;
     }
 
-    .nav a:hover,
-    .button:hover {
+    .nav a:hover, .button:hover {
       background: #ffffff;
       color: #000000;
       transform: translate(2px,2px) rotate(-1deg);
       box-shadow: 1px 2px 0 var(--ink);
     }
 
-    .nav .nav-cta,
-    .button.yellow,
-    .button.pink {
+    .nav .nav-cta, .button.yellow, .button.pink {
       background: #ffffff;
+      background-image: none;
       color: #000000;
     }
 
-    /* FIRST PAGE: YOUR ACTUAL IMAGE 1 */
+    /* MAIN HERO BACKGROUND: IMAGE 1 */
     .hero {
       min-height: 760px;
       min-height: min(900px, 100svh);
@@ -107,10 +98,7 @@
       text-align: center;
       position: relative;
       isolation: isolate;
-      background-image: url("./images/image1.png");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      background: url("./images/image1.png") center center / cover no-repeat;
     }
 
     .hero-inner {
@@ -119,9 +107,12 @@
       z-index: 1;
     }
 
+    /* WHITE TORONTO, ONTARIO BAR */
     .eyebrow {
       display: inline-block;
-      background: url("./images/image3.png") center center / cover no-repeat;
+      background: #ffffff;
+      background-image: none;
+      color: #000000;
       border: 2px solid var(--ink);
       border-radius: 6px;
       padding: 8px 14px;
@@ -150,11 +141,14 @@
       color: #ffffff;
     }
 
+    /* WHITE PORTFOLIO TITLE BAR */
     .hero-subtitle {
       max-width: 620px;
       margin: 30px auto 22px;
       padding: 20px 24px;
-      background: url("./images/image3.png") center center / cover no-repeat;
+      background: #ffffff;
+      background-image: none;
+      color: #000000;
       border: 2px solid var(--ink);
       box-shadow: var(--shadow);
       font-size: clamp(1.15rem, 2.5vw, 1.65rem);
@@ -162,11 +156,14 @@
       transform: rotate(1deg);
     }
 
+    /* WHITE DATE BAR */
     .date-strip {
       display: inline-block;
       margin: 10px auto 28px;
       padding: 13px 25px;
-      background: url("./images/image3.png") center center / cover no-repeat;
+      background: #ffffff;
+      background-image: none;
+      color: #000000;
       border: 2px solid var(--ink);
       box-shadow: 5px 5px 0 var(--ink);
       font-size: clamp(1.1rem, 3vw, 1.7rem);
@@ -193,29 +190,10 @@
       filter: drop-shadow(3px 4px 0 rgba(0,0,0,.15));
     }
 
-    .star-one {
-      left: 8%;
-      top: 35%;
-      transform: rotate(-15deg);
-    }
-
-    .star-two {
-      right: 9%;
-      top: 28%;
-      transform: rotate(14deg);
-    }
-
-    .star-three {
-      left: 15%;
-      bottom: 12%;
-      transform: rotate(12deg);
-    }
-
-    .star-four {
-      right: 13%;
-      bottom: 12%;
-      transform: rotate(-12deg);
-    }
+    .star-one { left: 8%; top: 35%; transform: rotate(-15deg); }
+    .star-two { right: 9%; top: 28%; transform: rotate(14deg); }
+    .star-three { left: 15%; bottom: 12%; transform: rotate(12deg); }
+    .star-four { right: 13%; bottom: 12%; transform: rotate(-12deg); }
 
     .paper-edge {
       height: 75px;
@@ -224,9 +202,7 @@
       margin-top: -1px;
     }
 
-    .section {
-      padding: 78px 22px;
-    }
+    .section { padding: 78px 22px; }
 
     .paper {
       background: url("./images/image3.png") center center / cover no-repeat;
@@ -298,28 +274,16 @@
       box-shadow: 5px 5px 0 var(--ink);
     }
 
-    .info-card .icon {
-      font-size: 2.4rem;
-    }
-
-    .info-card h3 {
-      margin: 8px 0;
-      font-size: 1.25rem;
-    }
-
-    .info-card p {
-      margin-bottom: 0;
-      line-height: 1.5;
-    }
+    .info-card .icon { font-size: 2.4rem; }
+    .info-card h3 { margin: 8px 0; font-size: 1.25rem; }
+    .info-card p { margin-bottom: 0; line-height: 1.5; }
 
     .teal-section {
       background: url("./images/image2.png") center center / cover no-repeat;
       color: white;
     }
 
-    .teal-section .section-title {
-      color: var(--ink);
-    }
+    .teal-section .section-title { color: var(--ink); }
 
     .section-lead {
       max-width: 720px;
@@ -353,18 +317,9 @@
       border-bottom: 2px dotted #333;
     }
 
-    .schedule-row:last-child {
-      border-bottom: 0;
-    }
-
-    .schedule-row strong {
-      font-size: 1.15rem;
-    }
-
-    .schedule-row span {
-      font-weight: 850;
-      color: #315e5b;
-    }
+    .schedule-row:last-child { border-bottom: 0; }
+    .schedule-row strong { font-size: 1.15rem; }
+    .schedule-row span { font-weight: 850; color: #315e5b; }
 
     .schedule-note {
       text-align: center;
@@ -385,14 +340,8 @@
       transform: rotate(.5deg);
     }
 
-    .global-card .globe {
-      font-size: 4.5rem;
-    }
-
-    .global-card p {
-      font-size: 1.15rem;
-      line-height: 1.55;
-    }
+    .global-card .globe { font-size: 4.5rem; }
+    .global-card p { font-size: 1.15rem; line-height: 1.55; }
 
     .faq-grid {
       display: grid;
@@ -407,20 +356,9 @@
       box-shadow: 4px 4px 0 rgba(0,0,0,.2);
     }
 
-    summary {
-      cursor: pointer;
-      font-size: 1.1rem;
-      font-weight: 950;
-    }
-
-    details p {
-      margin: 15px 0 0;
-      line-height: 1.6;
-    }
-
-    details a {
-      font-weight: 800;
-    }
+    summary { cursor: pointer; font-size: 1.1rem; font-weight: 950; }
+    details p { margin: 15px 0 0; line-height: 1.6; }
+    details a { font-weight: 800; }
 
     .closing {
       text-align: center;
@@ -452,15 +390,8 @@
       line-height: 1.8;
     }
 
-    footer a {
-      color: white;
-      font-weight: 800;
-    }
-
-    .tiny {
-      font-size: .9rem;
-      opacity: .85;
-    }
+    footer a { color: white; font-weight: 800; }
+    .tiny { font-size: .9rem; opacity: .85; }
 
     @media (max-width: 760px) {
       .topbar {
@@ -470,66 +401,19 @@
         align-items: flex-start;
       }
 
-      .brand {
-        font-size: .85rem;
-        max-width: 100px;
-      }
-
-      .nav {
-        gap: 6px;
-      }
-
-      .nav a {
-        padding: 8px 10px;
-        font-size: .8rem;
-      }
-
-      .hero {
-        min-height: 760px;
-        padding-top: 130px;
-      }
-
-      .star-one {
-        left: 2%;
-        top: 22%;
-      }
-
-      .star-two {
-        right: 2%;
-        top: 18%;
-      }
-
-      .star-three {
-        left: 3%;
-        bottom: 5%;
-      }
-
-      .star-four {
-        right: 3%;
-        bottom: 5%;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-
-      .about-art {
-        min-height: 130px;
-        order: -1;
-      }
-
-      .info-row {
-        grid-template-columns: 1fr;
-      }
-
-      .faq-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .section {
-        padding: 58px 17px;
-      }
+      .brand { font-size: .85rem; max-width: 100px; }
+      .nav { gap: 6px; }
+      .nav a { padding: 8px 10px; font-size: .8rem; }
+      .hero { min-height: 760px; padding-top: 130px; }
+      .star-one { left: 2%; top: 22%; }
+      .star-two { right: 2%; top: 18%; }
+      .star-three { left: 3%; bottom: 5%; }
+      .star-four { right: 3%; bottom: 5%; }
+      .about-grid { grid-template-columns: 1fr; gap: 20px; }
+      .about-art { min-height: 130px; order: -1; }
+      .info-row { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .section { padding: 58px 17px; }
     }
   </style>
 </head>
@@ -537,12 +421,10 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#top">Hajrah<br>Siddiqui</a>
-
     <nav class="nav" aria-label="Main navigation">
-      <a href="#LinkedIn">LinkedIn</a>
-      <a href="#GitHub">GitHub</a>
       <a href="#Contact">Contact</a>
-      <a class="nav-cta" href="https://forms.hackclub.com/scrapyard-signup?event=toronto" target="_blank" rel="noreferrer">Sign up ↗</a>
+      <a class="nav-cta" href="https://github.com/HajrahSiddiqui" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a class="nav-cta" href="www.linkedin.com/in/hajrah-siddiqui-2493ba31a" target="_blank" rel="noreferrer">LinkedIn ↗</a>
     </nav>
   </header>
 
@@ -550,13 +432,8 @@
     <section class="hero">
       <div class="hero-inner">
         <span class="eyebrow">Toronto, Ontario</span>
-
         <h1>HAJRAH <span>SIDDIQUI</span></h1>
-
-        <p class="hero-subtitle">
-          Computer & Electrical Engineering Portfolio
-        </p>
-
+        <p class="hero-subtitle">Computer & Electrical Engineering Portfolio</p>
         <div class="date-strip">lol???</div>
 
         <div class="hero-actions">
@@ -583,23 +460,9 @@
         </div>
 
         <div class="info-row">
-          <article class="info-card">
-            <div class="icon">🎨</div>
-            <h3>Make anything</h3>
-            <p>Games, apps, websites, hardware, art, or an idea nobody has thought of yet.</p>
-          </article>
-
-          <article class="info-card">
-            <div class="icon">🧑‍💻</div>
-            <h3>All skill levels</h3>
-            <p>Beginners are welcome. Learn as you go, ask questions, and get help along the way.</p>
-          </article>
-
-          <article class="info-card">
-            <div class="icon">🤝</div>
-            <h3>Build together</h3>
-            <p>Meet other creative people, share ideas, and turn a fun idea into a real project.</p>
-          </article>
+          <article class="info-card"><div class="icon">🎨</div><h3>Make anything</h3><p>Games, apps, websites, hardware, art, or an idea nobody has thought of yet.</p></article>
+          <article class="info-card"><div class="icon">🧑‍💻</div><h3>All skill levels</h3><p>Beginners are welcome. Learn as you go, ask questions, and get help along the way.</p></article>
+          <article class="info-card"><div class="icon">🤝</div><h3>Build together</h3><p>Meet other creative people, share ideas, and turn a fun idea into a real project.</p></article>
         </div>
       </div>
     </section>
@@ -607,10 +470,7 @@
     <section class="section teal-section" id="schedule">
       <div class="section-inner">
         <h2 class="section-title">WHAT'S HAPPENING?</h2>
-
-        <p class="section-lead">
-          A full day (and then some) of making, experimenting, learning, and showing off what you built.
-        </p>
+        <p class="section-lead">A full day (and then some) of making, experimenting, learning, and showing off what you built.</p>
 
         <div class="schedule" aria-label="Event schedule">
           <div class="schedule-row"><strong>Doors open</strong><span>To be announced</span></div>
@@ -622,9 +482,7 @@
           <div class="schedule-row"><strong>Closing ceremony</strong><span>To be announced</span></div>
         </div>
 
-        <p class="schedule-note">
-          The detailed schedule will be posted closer to the event. Check back for updates!
-        </p>
+        <p class="schedule-note">The detailed schedule will be posted closer to the event. Check back for updates!</p>
       </div>
     </section>
 
@@ -646,45 +504,14 @@
         <h2 class="section-title">FREQUENTLY ASKED QUESTIONS</h2>
 
         <div class="faq-grid">
-          <details>
-            <summary>Who can participate?</summary>
-            <p>The original event information welcomes high-school and upper-middle-school-aged students. Check the registration page for current eligibility details.</p>
-          </details>
-
-          <details>
-            <summary>Does it cost anything?</summary>
-            <p>The original event information describes the event as free, with food and swag included. Confirm the latest details on the registration page.</p>
-          </details>
-
-          <details>
-            <summary>What should I bring?</summary>
-            <p>Bring your laptop, charger, and an open mind. For an overnight event, bring toiletries and a sleeping bag. If you're making a hardware project, bring the tools you'll need.</p>
-          </details>
-
-          <details>
-            <summary>I'm new to coding. Can I come?</summary>
-            <p>Absolutely! This event is intended for creators of different skill levels. You can learn, experiment, and ask for help as you go.</p>
-          </details>
-
-          <details>
-            <summary>What can I make?</summary>
-            <p>Anything you can dream up: games, apps, websites, hardware, creative tools, or a wonderfully silly invention. Be imaginative!</p>
-          </details>
-
-          <details>
-            <summary>What if my parent or guardian has questions?</summary>
-            <p>Have them review the registration information and contact the event organizers through the official Hack Club channels before registering.</p>
-          </details>
-
-          <details>
-            <summary>Where is the event?</summary>
-            <p>The event is in Toronto. The venue address has not been added to this page yet; check the registration details for the confirmed location.</p>
-          </details>
-
-          <details>
-            <summary>How do I get in touch?</summary>
-            <p>For event-specific questions, use the contact information provided on the official registration page.</p>
-          </details>
+          <details><summary>Who can participate?</summary><p>The original event information welcomes high-school and upper-middle-school-aged students. Check the registration page for current eligibility details.</p></details>
+          <details><summary>Does it cost anything?</summary><p>The original event information describes the event as free, with food and swag included. Confirm the latest details on the registration page.</p></details>
+          <details><summary>What should I bring?</summary><p>Bring your laptop, charger, and an open mind. For an overnight event, bring toiletries and a sleeping bag. If you're making a hardware project, bring the tools you'll need.</p></details>
+          <details><summary>I'm new to coding. Can I come?</summary><p>Absolutely! This event is intended for creators of different skill levels. You can learn, experiment, and ask for help as you go.</p></details>
+          <details><summary>What can I make?</summary><p>Anything you can dream up: games, apps, websites, hardware, creative tools, or a wonderfully silly invention. Be imaginative!</p></details>
+          <details><summary>What if my parent or guardian has questions?</summary><p>Have them review the registration information and contact the event organizers through the official Hack Club channels before registering.</p></details>
+          <details><summary>Where is the event?</summary><p>The event is in Toronto. The venue address has not been added to this page yet; check the registration details for the confirmed location.</p></details>
+          <details><summary>How do I get in touch?</summary><p>For event-specific questions, use the contact information provided on the official registration page.</p></details>
         </div>
       </div>
     </section>
@@ -699,7 +526,6 @@
   <footer>
     <strong>HAJRAH SIDDIQUI</strong><br>
     Made with ♡ by makers, for makers.
-
     <div class="tiny">
       <a href="https://hackclub.com/" target="_blank" rel="noreferrer">Hack Club</a> ·
       <a href="https://hackclub.com/slack" target="_blank" rel="noreferrer">Slack</a> ·
