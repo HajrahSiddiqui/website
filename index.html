@@ -33,30 +33,17 @@
     a { color: inherit; }
 
     .topbar {
-      position: absolute;
-      z-index: 5;
-      top: 18px;
-      left: 22px;
-      right: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      position: absolute; z-index: 5; top: 18px; left: 22px; right: 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
     }
 
     .brand {
-      color: white;
-      font-weight: 950;
-      letter-spacing: .04em;
-      text-decoration: none;
-      text-shadow: 2px 2px #174e49;
+      color: white; font-weight: 950; letter-spacing: .04em;
+      text-decoration: none; text-shadow: 2px 2px #174e49;
     }
 
     .nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 8px;
+      display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px;
     }
 
     .nav a, .button {
@@ -184,9 +171,7 @@
       margin-top: -1px;
     }
 
-    .section {
-      padding: 78px 22px;
-    }
+    .section { padding: 78px 22px; }
 
     .paper {
       background: url("./images/image3.png") center center / cover no-repeat;
@@ -281,11 +266,15 @@
       max-width: 780px;
       margin: 0 auto;
       padding: 30px clamp(18px, 5vw, 48px);
-      background: #fffef7;
       color: var(--ink);
       border: 2px solid var(--ink);
       box-shadow: 9px 10px 0 rgba(0,0,0,.25);
-      background-image: repeating-linear-gradient(to bottom, transparent 0 49px, #b9dbe0 50px 51px);
+      background-image:
+        repeating-linear-gradient(to bottom, transparent 0 49px, #b9dbe0 50px 51px),
+        url("./images/image3.png");
+      background-size: auto, cover;
+      background-position: top left, center;
+      background-repeat: repeat, no-repeat;
     }
 
     .schedule-row {
@@ -300,7 +289,13 @@
     .schedule-row:last-child { border-bottom: 0; }
     .schedule-row strong { font-size: 1.15rem; }
     .schedule-row span { font-weight: 850; color: #315e5b; }
-    .schedule-note { text-align: center; margin: 24px 0 0; color: #eaf9f6; font-weight: 800; }
+
+    .schedule-note {
+      text-align: center;
+      margin: 24px 0 0;
+      color: #eaf9f6;
+      font-weight: 800;
+    }
 
     .global-card {
       max-width: 850px;
@@ -359,7 +354,7 @@
     footer {
       padding: 28px 20px;
       text-align: center;
-      background: #164f4a;
+      background: url("./images/image2.png") center center / cover no-repeat;
       color: white;
       line-height: 1.8;
     }
@@ -514,4 +509,3 @@
   </footer>
 </body>
 </html>
-
