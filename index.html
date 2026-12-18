@@ -365,6 +365,31 @@
       .faq-grid { grid-template-columns: 1fr; }
       .section { padding: 58px 17px; }
     }
+
+    /* REMOVE THE TOP NAVIGATION AND ALL BUTTONS */
+    .topbar,
+    .nav,
+    .hero-actions,
+    .button {
+      display: none !important;
+    }
+
+    /* REMOVE DECORATIVE EMOJIS AND STICKERS */
+    .sticker,
+    .about-art,
+    .info-card .icon,
+    .global-card .globe {
+      display: none !important;
+    }
+
+    /* KEEP THE MAIN TITLE AND DATE VISIBLE */
+    .hero-inner {
+      z-index: 1;
+    }
+
+    .date-strip {
+      display: inline-block !important;
+    }
   </style>
 </head>
 
@@ -490,3 +515,4 @@
   </footer>
 </body>
 </html>
+
