@@ -38,13 +38,19 @@
     .nav a:hover, .button:hover { transform: translate(2px,2px) rotate(-1deg); box-shadow: 1px 2px 0 var(--ink); }
     .nav .nav-cta, .button.yellow { background: var(--yellow); }
     .hero {
-      min-height: 760px; min-height: min(900px, 100svh); padding: 120px 20px 90px;
-      display: grid; place-items: center; text-align: center; position: relative; isolation: isolate;
-      background:
-        radial-gradient(circle at 12% 28%, rgba(255,255,255,.13) 0 2px, transparent 3px),
-        radial-gradient(circle at 82% 62%, rgba(255,255,255,.13) 0 2px, transparent 3px),
-        linear-gradient(135deg, #318b83, var(--teal) 55%, #206d67);
-      background-size: 34px 34px, 42px 42px, auto;
+      min-height: 760px;
+      min-height: min(900px, 100svh);
+      padding: 120px 20px 90px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      position: relative;
+      isolation: isolate;
+    
+      background-image: url("images/image1.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
     .hero-inner { max-width: 900px; position: relative; z-index: 1; }
     .eyebrow {
