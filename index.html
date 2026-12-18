@@ -20,8 +20,11 @@
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0; color: var(--ink); font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
-      background: var(--teal); overflow-x: hidden;
+      margin: 0;
+      color: var(--ink);
+      font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+      background: #ffffff;
+      overflow-x: hidden;
     }
     a { color: inherit; }
     .topbar {
@@ -47,10 +50,7 @@
       position: relative;
       isolation: isolate;
     
-      background-image: url("images/image1.png");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      background: url("./images/image1.png") center center / cover no-repeat;
     }
     .hero-inner { max-width: 900px; position: relative; z-index: 1; }
     .eyebrow {
