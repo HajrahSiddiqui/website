@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#267c76">
+  <meta name="description" content="Scrapyard Toronto — a creative, beginner-friendly hackathon for high-school students.">
+  <title>Scrapyard Toronto</title>
+  <style>
+    :root {
+      --teal: #267c76;
+      --teal-dark: #185c58;
+      --paper: #fff9e9;
+      --ink: #171717;
+      --yellow: #ffe36e;
+      --pink: #ff9fb5;
+      --blue: #8bd8ed;
+      --shadow: 7px 8px 0 rgba(0,0,0,.17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+      background: var(--teal); overflow-x: hidden;
+    }
+    a { color: inherit; }
+    .topbar {
+      position: absolute; z-index: 5; top: 18px; left: 22px; right: 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { color: white; font-weight: 950; letter-spacing: .04em; text-decoration: none; text-shadow: 2px 2px #174e49; }
+    .nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .nav a, .button {
+      display: inline-block; padding: 11px 17px; border: 2px solid var(--ink); border-radius: 999px;
+      background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 900;
+      box-shadow: 3px 4px 0 var(--ink); transition: transform .15s, box-shadow .15s;
+    }
+    .nav a:hover, .button:hover { transform: translate(2px,2px) rotate(-1deg); box-shadow: 1px 2px 0 var(--ink); }
+    .nav .nav-cta, .button.yellow { background: var(--yellow); }
+    .hero {
+      min-height: 760px; min-height: min(900px, 100svh); padding: 120px 20px 90px;
+      display: grid; place-items: center; text-align: center; position: relative; isolation: isolate;
+      background:
+        radial-gradient(circle at 12% 28%, rgba(255,255,255,.13) 0 2px, transparent 3px),
+        radial-gradient(circle at 82% 62%, rgba(255,255,255,.13) 0 2px, transparent 3px),
+        linear-gradient(135deg, #318b83, var(--teal) 55%, #206d67);
+      background-size: 34px 34px, 42px 42px, auto;
+    }
+    .hero-inner { max-width: 900px; position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-block; background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+      padding: 8px 14px; font-size: .85rem; font-weight: 950; letter-spacing: .13em;
+      transform: rotate(-2deg); box-shadow: 4px 4px 0 var(--ink);
+    }
+    h1 {
+      margin: 24px 0 12px; color: white; font-size: clamp(4rem, 12vw, 8.5rem);
+      line-height: .82; letter-spacing: -.075em; font-weight: 1000;
+      text-shadow: 5px 6px 0 #164f4a, 9px 10px 0 rgba(0,0,0,.13);
+    }
+    h1 span { display: block; color: var(--yellow); }
+    .hero-subtitle {
+      max-width: 620px; margin: 30px auto 22px; padding: 20px 24px; background: var(--paper);
+      border: 2px solid var(--ink); box-shadow: var(--shadow); font-size: clamp(1.15rem, 2.5vw, 1.65rem);
+      font-weight: 850; transform: rotate(1deg);
+    }
+    .date-strip {
+      display: inline-block; margin: 10px auto 28px; padding: 13px 25px; background: var(--yellow);
+      border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); font-size: clamp(1.1rem, 3vw, 1.7rem);
+      font-weight: 1000; transform: rotate(-1deg);
+    }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; }
+    .button { font-size: 1rem; padding: 14px 22px; }
+    .button.pink { background: var(--pink); }
+    .sticker { position: absolute; z-index: 0; font-size: clamp(2.8rem, 7vw, 5rem); filter: drop-shadow(3px 4px 0 rgba(0,0,0,.15)); }
+    .star-one { left: 8%; top: 35%; transform: rotate(-15deg); }
+    .star-two { right: 9%; top: 28%; transform: rotate(14deg); }
+    .star-three { left: 15%; bottom: 12%; transform: rotate(12deg); }
+    .star-four { right: 13%; bottom: 12%; transform: rotate(-12deg); }
+    .paper-edge { height: 75px; background: var(--paper); clip-path: polygon(0 25%, 4% 33%, 8% 22%, 12% 34%, 17% 23%, 22% 31%, 27% 19%, 32% 30%, 38% 20%, 43% 32%, 48% 21%, 53% 34%, 58% 22%, 63% 31%, 68% 19%, 73% 30%, 78% 21%, 83% 33%, 88% 20%, 94% 31%, 100% 20%, 100% 100%, 0 100%); margin-top: -1px; }
+    .section { padding: 78px 22px; }
+    .paper { background: var(--paper); }
+    .section-inner { width: min(1100px, 100%); margin: 0 auto; }
+    .section-title {
+      width: fit-content; max-width: 100%; margin: 0 auto 42px; padding: 14px 24px; text-align: center;
+      background: var(--yellow); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+      font-size: clamp(1.7rem, 5vw, 3rem); line-height: 1.05; font-weight: 1000; transform: rotate(-1deg);
+    }
+    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 35px; }
+    .doodle-card {
+      padding: 30px; background: #fff0a9; border: 2px solid var(--ink); box-shadow: var(--shadow);
+      transform: rotate(-2deg); font-size: clamp(1.15rem, 2.3vw, 1.45rem); line-height: 1.55;
+    }
+    .doodle-card h3 { margin-top: 0; font-size: 1.8rem; text-decoration: underline wavy; text-decoration-thickness: 3px; }
+    .about-art { min-height: 270px; display: grid; place-items: center; font-size: clamp(7rem, 20vw, 13rem); transform: rotate(5deg); }
+    .info-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 52px; }
+    .info-card { padding: 23px; background: white; border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+    .info-card .icon { font-size: 2.4rem; }
+    .info-card h3 { margin: 8px 0; font-size: 1.25rem; }
+    .info-card p { margin-bottom: 0; line-height: 1.5; }
+    .teal-section { background: var(--teal); color: white; }
+    .teal-section .section-title { color: var(--ink); }
+    .section-lead { max-width: 720px; margin: -18px auto 35px; text-align: center; font-size: 1.2rem; line-height: 1.5; }
+    .schedule {
+      max-width: 780px; margin: 0 auto; padding: 30px clamp(18px, 5vw, 48px); background: #fffef7;
+      color: var(--ink); border: 2px solid var(--ink); box-shadow: 9px 10px 0 rgba(0,0,0,.25);
+      background-image: repeating-linear-gradient(to bottom, transparent 0 49px, #b9dbe0 50px 51px);
+    }
+    .schedule-row { min-height: 54px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; border-bottom: 2px dotted #333; }
+    .schedule-row:last-child { border-bottom: 0; }
+    .schedule-row strong { font-size: 1.15rem; }
+    .schedule-row span { font-weight: 850; color: #315e5b; }
+    .schedule-note { text-align: center; margin: 24px 0 0; color: #eaf9f6; font-weight: 800; }
+    .global-card {
+      max-width: 850px; margin: 0 auto; padding: clamp(25px, 5vw, 50px); text-align: center;
+      background: var(--blue); color: var(--ink); border: 2px solid var(--ink); box-shadow: var(--shadow);
+      transform: rotate(.5deg);
+    }
+    .global-card .globe { font-size: 4.5rem; }
+    .global-card p { font-size: 1.15rem; line-height: 1.55; }
+    .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    details { padding: 22px; background: white; border: 2px solid var(--ink); box-shadow: 4px 4px 0 rgba(0,0,0,.2); }
+    summary { cursor: pointer; font-size: 1.1rem; font-weight: 950; }
+    details p { margin: 15px 0 0; line-height: 1.6; }
+    details a { font-weight: 800; }
+    .closing { text-align: center; padding: 70px 20px 80px; background: var(--yellow); border-top: 3px solid var(--ink); }
+    .closing h2 { margin: 0 auto 16px; max-width: 800px; font-size: clamp(2.3rem, 7vw, 4.5rem); line-height: .98; letter-spacing: -.05em; }
+    .closing p { max-width: 650px; margin: 0 auto 25px; font-size: 1.15rem; line-height: 1.5; }
+    footer { padding: 28px 20px; text-align: center; background: #164f4a; color: white; line-height: 1.8; }
+    footer a { color: var(--yellow); font-weight: 800; }
+    .tiny { font-size: .9rem; opacity: .85; }
+    @media (max-width: 760px) {
+      .topbar { top: 12px; left: 12px; right: 12px; align-items: flex-start; }
+      .brand { font-size: .85rem; max-width: 100px; }
+      .nav { gap: 6px; }
+      .nav a { padding: 8px 10px; font-size: .8rem; }
+      .hero { min-height: 760px; padding-top: 130px; }
+      .star-one { left: 2%; top: 22%; } .star-two { right: 2%; top: 18%; }
+      .star-three { left: 3%; bottom: 5%; } .star-four { right: 3%; bottom: 5%; }
+      .about-grid { grid-template-columns: 1fr; gap: 20px; }
+      .about-art { min-height: 130px; order: -1; }
+      .info-row { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .section { padding: 58px 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">TORONTO<br>HACKATHON</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="https://forms.hackclub.com/scrapyard-signup?event=toronto" target="_blank" rel="noreferrer">Sign up ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <span class="sticker star-one" aria-hidden="true">✳️</span>
+      <span class="sticker star-two" aria-hidden="true">⭐</span>
+      <span class="sticker star-three" aria-hidden="true">✦</span>
+      <span class="sticker star-four" aria-hidden="true">💥</span>
+      <div class="hero-inner">
+        <span class="eyebrow">A HACKATHON FOR MAKERS & MISCHIEF</span>
+        <h1>SCRAPYARD <span>TORONTO</span></h1>
+        <p class="hero-subtitle">Build stupid s#!t. Get stupid prizes.</p>
+        <div class="date-strip">TORONTO · MARCH 15–16</div>
+        <div class="hero-actions">
+          <a class="button yellow" href="https://forms.hackclub.com/scrapyard-signup?event=toronto" target="_blank" rel="noreferrer">SIGN UP NOW ↗</a>
+          <a class="button pink" href="#about">WHAT IS THIS? ↓</a>
+        </div>
+      </div>
+    </section>
+    <div class="paper-edge" aria-hidden="true"></div>
+
+    <section class="section paper" id="about">
+      <div class="section-inner">
+        <h2 class="section-title">WHAT IS SCRAPYARD TORONTO?</h2>
+        <div class="about-grid">
+          <div class="about-art" aria-hidden="true">🛠️💡</div>
+          <article class="doodle-card">
+            <h3>Make something wonderfully weird.</h3>
+            <p>Scrapyard Toronto is a hackathon for high-school students in Toronto. Bring an idea, experiment, build something, and have fun doing it. The best projects don't have to be useful — they just have to be yours.</p>
+            <p>Never coded before? That's okay. Come curious, try something new, and make something you're excited to show off.</p>
+          </article>
+        </div>
+        <div class="info-row">
+          <article class="info-card"><div class="icon">🎨</div><h3>Make anything</h3><p>Games, apps, websites, hardware, art, or an idea nobody has thought of yet.</p></article>
+          <article class="info-card"><div class="icon">🧑‍💻</div><h3>All skill levels</h3><p>Beginners are welcome. Learn as you go, ask questions, and get help along the way.</p></article>
+          <article class="info-card"><div class="icon">🤝</div><h3>Build together</h3><p>Meet other creative people, share ideas, and turn a fun idea into a real project.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section teal-section" id="schedule">
+      <div class="section-inner">
+        <h2 class="section-title">WHAT'S HAPPENING?</h2>
+        <p class="section-lead">A full day (and then some) of making, experimenting, learning, and showing off what you built.</p>
+        <div class="schedule" aria-label="Event schedule">
+          <div class="schedule-row"><strong>Doors open</strong><span>To be announced</span></div>
+          <div class="schedule-row"><strong>Opening ceremony</strong><span>To be announced</span></div>
+          <div class="schedule-row"><strong>Start building</strong><span>To be announced</span></div>
+          <div class="schedule-row"><strong>Workshops & activities</strong><span>To be announced</span></div>
+          <div class="schedule-row"><strong>Food & hangout time</strong><span>To be announced</span></div>
+          <div class="schedule-row"><strong>Project demos</strong><span>To be announced</span></div>
+          <div class="schedule-row"><strong>Closing ceremony</strong><span>To be announced</span></div>
+        </div>
+        <p class="schedule-note">The detailed schedule will be posted closer to the event. Check back for updates!</p>
+      </div>
+    </section>
+
+    <section class="section paper">
+      <div class="section-inner">
+        <h2 class="section-title">CAN'T MAKE IT TO TORONTO?</h2>
+        <div class="global-card">
+          <div class="globe" aria-hidden="true">🌎</div>
+          <h3>Find a hackathon near you</h3>
+          <p>Scrapyard events bring makers together in different places. If Toronto doesn't work for you, explore other Hack Club events and find another way to build something cool.</p>
+          <a class="button" href="https://hackathons.hackclub.com/" target="_blank" rel="noreferrer">EXPLORE HACK CLUB EVENTS ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section paper" id="faq" style="padding-top:20px">
+      <div class="section-inner">
+        <h2 class="section-title">FREQUENTLY ASKED QUESTIONS</h2>
+        <div class="faq-grid">
+          <details><summary>Who can participate?</summary><p>The original event information welcomes high-school and upper-middle-school-aged students. Check the registration page for current eligibility details.</p></details>
+          <details><summary>Does it cost anything?</summary><p>The original event information describes the event as free, with food and swag included. Confirm the latest details on the registration page.</p></details>
+          <details><summary>What should I bring?</summary><p>Bring your laptop, charger, and an open mind. For an overnight event, bring toiletries and a sleeping bag. If you're making a hardware project, bring the tools you'll need.</p></details>
+          <details><summary>I'm new to coding. Can I come?</summary><p>Absolutely! This event is intended for creators of different skill levels. You can learn, experiment, and ask for help as you go.</p></details>
+          <details><summary>What can I make?</summary><p>Anything you can dream up: games, apps, websites, hardware, creative tools, or a wonderfully silly invention. Be imaginative!</p></details>
+          <details><summary>What if my parent or guardian has questions?</summary><p>Have them review the registration information and contact the event organizers through the official Hack Club channels before registering.</p></details>
+          <details><summary>Where is the event?</summary><p>The event is in Toronto. The venue address has not been added to this page yet; check the registration details for the confirmed location.</p></details>
+          <details><summary>How do I get in touch?</summary><p>For event-specific questions, use the contact information provided on the official registration page.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2>GOT AN IDEA? MAKE IT REAL.</h2>
+      <p>Bring your curiosity, your laptop, and your most wonderfully chaotic idea. We'll see you in Toronto!</p>
+      <a class="button" href="https://forms.hackclub.com/scrapyard-signup?event=toronto" target="_blank" rel="noreferrer">SIGN UP FOR TORONTO ↗</a>
+    </section>
+  </main>
+
+  <footer>
+    <strong>SCRAPYARD TORONTO</strong><br>
+    Made with ♡ by makers, for makers.
+    <div class="tiny">
+      <a href="https://hackclub.com/" target="_blank" rel="noreferrer">Hack Club</a> ·
+      <a href="https://hackclub.com/slack" target="_blank" rel="noreferrer">Slack</a> ·
+      <a href="https://hackclub.com/hackathons" target="_blank" rel="noreferrer">Hackathons</a>
+    </div>
+  </footer>
+</body>
+</html>
