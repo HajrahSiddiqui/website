@@ -321,34 +321,47 @@
       max-width: 780px;
       margin: 0 auto;
       padding: 30px clamp(18px, 5vw, 48px);
-      color: var(--ink);
-      border: 2px solid var(--ink);
-      box-shadow: 9px 10px 0 rgba(0,0,0,.25);
-      background-image:
-        repeating-linear-gradient(to bottom, transparent 0 49px, #b9dbe0 50px 51px),
-        url("./images/image3.png");
-      background-size: auto, cover;
-      background-position: top left, center;
-      background-repeat: repeat, no-repeat;
+    
+      /* WHITE TABLE, BLACK TEXT */
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #000000 !important;
+    
+      border: 2px solid #000000;
+      box-shadow: 9px 10px 0 rgba(0, 0, 0, .25);
     }
-
+    
     .schedule-row {
       min-height: 54px;
       display: grid;
       grid-template-columns: 1fr auto;
       align-items: center;
       gap: 20px;
-      border-bottom: 2px dotted #333;
+    
+      background: #ffffff !important;
+      color: #000000 !important;
+    
+      border-bottom: 2px dotted #000000;
     }
-
-    .schedule-row:last-child { border-bottom: 0; }
-    .schedule-row strong { font-size: 1.15rem; }
-    .schedule-row span { font-weight: 850; color: #315e5b; }
-
+    
+    .schedule-row:last-child {
+      border-bottom: 0;
+    }
+    
+    .schedule-row strong {
+      font-size: 1.15rem;
+      color: #000000 !important;
+    }
+    
+    .schedule-row span {
+      font-weight: 850;
+      color: #000000 !important;
+    }
+    
     .schedule-note {
       text-align: center;
       margin: 24px 0 0;
-      color: #eaf9f6;
+      color: #000000;
       font-weight: 800;
     }
 
