@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#267c76">
-  <meta name="description" content="Hajrah Siddiqui — Computer and Electrical Engineering Portfolio.">
-  <title>Hajrah Siddiqui | Portfolio</title>
+  <meta name="description" content="Scrapyard Toronto — a creative, beginner-friendly hackathon for high-school students.">
+  <title>Scrapyard Toronto</title>
 
   <style>
     :root {
@@ -21,7 +21,6 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -61,15 +60,13 @@
       gap: 8px;
     }
 
-    /* WHITE BUTTONS WITH BLACK TEXT */
     .nav a, .button {
       display: inline-block;
       padding: 11px 17px;
       border: 2px solid var(--ink);
       border-radius: 999px;
-      background: #ffffff;
-      background-image: none;
-      color: #000000;
+      background: var(--paper);
+      color: var(--ink);
       text-decoration: none;
       font-weight: 900;
       box-shadow: 3px 4px 0 var(--ink);
@@ -77,19 +74,14 @@
     }
 
     .nav a:hover, .button:hover {
-      background: #ffffff;
-      color: #000000;
       transform: translate(2px,2px) rotate(-1deg);
       box-shadow: 1px 2px 0 var(--ink);
     }
 
-    .nav .nav-cta, .button.yellow, .button.pink {
-      background: #ffffff;
-      background-image: none;
-      color: #000000;
+    .nav .nav-cta, .button.yellow {
+      background: var(--yellow);
     }
 
-    /* HERO */
     .hero {
       min-height: 760px;
       min-height: min(900px, 100svh);
@@ -99,7 +91,7 @@
       text-align: center;
       position: relative;
       isolation: isolate;
-      background: url("./images/image1.png") center center / cover no-repeat;
+      background: url("./images/image2.png") center center / cover no-repeat;
     }
 
     .hero-inner {
@@ -110,8 +102,7 @@
 
     .eyebrow {
       display: inline-block;
-      background: #ffffff;
-      color: #000000;
+      background: var(--yellow);
       border: 2px solid var(--ink);
       border-radius: 6px;
       padding: 8px 14px;
@@ -124,27 +115,24 @@
 
     h1 {
       margin: 24px 0 12px;
-      color: #ffffff;
+      color: white;
       font-size: clamp(4rem, 12vw, 8.5rem);
       line-height: .82;
       letter-spacing: -.075em;
       font-weight: 1000;
-      text-shadow:
-        5px 6px 0 #ff9fb5,
-        9px 10px 0 rgba(0,0,0,.13);
+      text-shadow: 5px 6px 0 #164f4a, 9px 10px 0 rgba(0,0,0,.13);
     }
 
     h1 span {
       display: block;
-      color: #ffffff;
+      color: var(--yellow);
     }
 
     .hero-subtitle {
       max-width: 620px;
       margin: 30px auto 22px;
       padding: 20px 24px;
-      background: #ffffff;
-      color: #000000;
+      background: var(--paper);
       border: 2px solid var(--ink);
       box-shadow: var(--shadow);
       font-size: clamp(1.15rem, 2.5vw, 1.65rem);
@@ -156,8 +144,7 @@
       display: inline-block;
       margin: 10px auto 28px;
       padding: 13px 25px;
-      background: #ffffff;
-      color: #000000;
+      background: var(--yellow);
       border: 2px solid var(--ink);
       box-shadow: 5px 5px 0 var(--ink);
       font-size: clamp(1.1rem, 3vw, 1.7rem);
@@ -177,6 +164,10 @@
       padding: 14px 22px;
     }
 
+    .button.pink {
+      background: var(--pink);
+    }
+
     .sticker {
       position: absolute;
       z-index: 0;
@@ -191,19 +182,21 @@
 
     .paper-edge {
       height: 75px;
-      background: url("./images/image3.png") center center / cover no-repeat;
+      background: var(--paper);
       clip-path: polygon(0 25%, 4% 33%, 8% 22%, 12% 34%, 17% 23%, 22% 31%, 27% 19%, 32% 30%, 38% 20%, 43% 32%, 48% 21%, 53% 34%, 58% 22%, 63% 31%, 68% 19%, 73% 30%, 78% 21%, 83% 33%, 88% 20%, 94% 31%, 100% 20%, 100% 100%, 0 100%);
       margin-top: -1px;
     }
 
-    .section { padding: 78px 22px; }
+    .section {
+      padding: 78px 22px;
+    }
 
     .paper {
-      background: url("./images/image3.png") center center / cover no-repeat;
+      background: var(--paper);
     }
 
     .section-inner {
-      width: min(1250px, 100%);
+      width: min(1100px, 100%);
       margin: 0 auto;
     }
 
@@ -213,8 +206,7 @@
       margin: 0 auto 42px;
       padding: 14px 24px;
       text-align: center;
-      background: #ffffff;
-      color: #000000;
+      background: var(--yellow);
       border: 2px solid var(--ink);
       box-shadow: 5px 5px 0 var(--ink);
       font-size: clamp(1.7rem, 5vw, 3rem);
@@ -223,58 +215,21 @@
       transform: rotate(-1deg);
     }
 
-    /* STORY LAYOUT: SIX IMAGES LEFT, TEXTBOX RIGHT */
     .about-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      align-items: start;
+      grid-template-columns: .85fr 1.15fr;
+      align-items: center;
       gap: 35px;
     }
 
-    /* SIX-IMAGE GALLERY */
-    .story-gallery {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 15px;
-      width: 100%;
-    }
-
-    .story-image {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      display: block;
-      background: #ffffff;
-      border: 2px solid var(--ink);
-      box-shadow: 5px 5px 0 var(--ink);
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-
-    .story-image:nth-child(odd) {
-      transform: rotate(-1.5deg);
-    }
-
-    .story-image:nth-child(even) {
-      transform: rotate(1.5deg);
-    }
-
-    .story-image:hover {
-      transform: scale(1.035) rotate(0deg);
-      box-shadow: 7px 7px 0 var(--ink);
-      z-index: 2;
-    }
-
-    /* STORY TEXTBOX ON THE RIGHT */
     .doodle-card {
-      width: 100%;
       padding: 30px;
-      background: #ffffff;
-      color: #000000;
+      background: #fff0a9;
       border: 2px solid var(--ink);
       box-shadow: var(--shadow);
-      transform: rotate(-1deg);
-      font-size: clamp(1rem, 1.5vw, 1.15rem);
-      line-height: 1.7;
+      transform: rotate(-2deg);
+      font-size: clamp(1.15rem, 2.3vw, 1.45rem);
+      line-height: 1.55;
     }
 
     .doodle-card h3 {
@@ -282,6 +237,14 @@
       font-size: 1.8rem;
       text-decoration: underline wavy;
       text-decoration-thickness: 3px;
+    }
+
+    .about-art {
+      min-height: 270px;
+      display: grid;
+      place-items: center;
+      font-size: clamp(7rem, 20vw, 13rem);
+      transform: rotate(5deg);
     }
 
     .info-row {
@@ -303,11 +266,13 @@
     .info-card p { margin-bottom: 0; line-height: 1.5; }
 
     .teal-section {
-      background: url("./images/image2.png") center center / cover no-repeat;
+      background: var(--teal);
       color: white;
     }
 
-    .teal-section .section-title { color: #000000; }
+    .teal-section .section-title {
+      color: var(--ink);
+    }
 
     .section-lead {
       max-width: 720px;
@@ -317,19 +282,16 @@
       line-height: 1.5;
     }
 
+    /* UPDATED SCHEDULE TABLE */
     .schedule {
       max-width: 780px;
       margin: 0 auto;
       padding: 30px clamp(18px, 5vw, 48px);
-      color: var(--ink);
-      border: 2px solid var(--ink);
+      background: #ffffff;
+      background-image: none;
+      color: #000000;
+      border: 2px solid #000000;
       box-shadow: 9px 10px 0 rgba(0,0,0,.25);
-      background-image:
-        repeating-linear-gradient(to bottom, transparent 0 49px, #b9dbe0 50px 51px),
-        url("./images/image3.png");
-      background-size: auto, cover;
-      background-position: top left, center;
-      background-repeat: repeat, no-repeat;
     }
 
     .schedule-row {
@@ -338,12 +300,23 @@
       grid-template-columns: 1fr auto;
       align-items: center;
       gap: 20px;
-      border-bottom: 2px dotted #333;
+      color: #000000;
+      border-bottom: 2px dotted #000000;
     }
 
-    .schedule-row:last-child { border-bottom: 0; }
-    .schedule-row strong { font-size: 1.15rem; }
-    .schedule-row span { font-weight: 850; color: #315e5b; }
+    .schedule-row:last-child {
+      border-bottom: 0;
+    }
+
+    .schedule-row strong {
+      font-size: 1.15rem;
+      color: #000000;
+    }
+
+    .schedule-row span {
+      font-weight: 850;
+      color: #000000;
+    }
 
     .schedule-note {
       text-align: center;
@@ -364,8 +337,14 @@
       transform: rotate(.5deg);
     }
 
-    .global-card .globe { font-size: 4.5rem; }
-    .global-card p { font-size: 1.15rem; line-height: 1.55; }
+    .global-card .globe {
+      font-size: 4.5rem;
+    }
+
+    .global-card p {
+      font-size: 1.15rem;
+      line-height: 1.55;
+    }
 
     .faq-grid {
       display: grid;
@@ -391,12 +370,14 @@
       line-height: 1.6;
     }
 
-    details a { font-weight: 800; }
+    details a {
+      font-weight: 800;
+    }
 
     .closing {
       text-align: center;
       padding: 70px 20px 80px;
-      background: url("./images/image3.png") center center / cover no-repeat;
+      background: var(--yellow);
       border-top: 3px solid var(--ink);
     }
 
@@ -418,29 +399,19 @@
     footer {
       padding: 28px 20px;
       text-align: center;
-      background: url("./images/image2.png") center center / cover no-repeat;
+      background: #164f4a;
       color: white;
       line-height: 1.8;
     }
 
-    footer a { color: white; font-weight: 800; }
-    .tiny { font-size: .9rem; opacity: .85; }
+    footer a {
+      color: var(--yellow);
+      font-weight: 800;
+    }
 
-    /* RESPONSIVE DESIGN */
-    @media (max-width: 850px) {
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .story-gallery {
-        max-width: 650px;
-        margin: 0 auto;
-      }
-
-      .doodle-card {
-        max-width: 850px;
-        margin: 0 auto;
-      }
+    .tiny {
+      font-size: .9rem;
+      opacity: .85;
     }
 
     @media (max-width: 760px) {
@@ -473,185 +444,118 @@
       .star-three { left: 3%; bottom: 5%; }
       .star-four { right: 3%; bottom: 5%; }
 
-      .info-row { grid-template-columns: 1fr; }
-      .faq-grid { grid-template-columns: 1fr; }
-      .section { padding: 58px 17px; }
-
-      .doodle-card {
-        padding: 22px;
-        transform: none;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .story-gallery { gap: 10px; }
-
-      .story-image {
-        border-width: 1.5px;
-        box-shadow: 3px 3px 0 var(--ink);
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
       }
 
-      .section-title {
-        padding: 12px 16px;
+      .about-art {
+        min-height: 130px;
+        order: -1;
+      }
+
+      .info-row {
+        grid-template-columns: 1fr;
+      }
+
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 58px 17px;
       }
     }
   </style>
 </head>
 
 <body>
+
   <header class="topbar">
-    <a class="brand" href="#top">Hajrah<br>Siddiqui</a>
+    <a class="brand" href="#top">TORONTO<br>HACKATHON</a>
 
     <nav class="nav" aria-label="Main navigation">
-      <a class="nav-cta" href="https://github.com/HajrahSiddiqui" target="_blank" rel="noreferrer">GitHub ↗</a>
-      <a class="nav-cta" href="https://www.linkedin.com/in/hajrah-siddiqui-2493ba31a/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="https://forms.hackclub.com/scrapyard-signup?event=toronto" target="_blank" rel="noreferrer">Sign up ↗</a>
     </nav>
   </header>
 
   <main id="top">
 
-    <!-- FIRST PAGE -->
     <section class="hero">
+      <span class="sticker star-one" aria-hidden="true">✳️</span>
+      <span class="sticker star-two" aria-hidden="true">⭐</span>
+      <span class="sticker star-three" aria-hidden="true">✦</span>
+      <span class="sticker star-four" aria-hidden="true">💥</span>
+
       <div class="hero-inner">
-        <span class="eyebrow">Toronto, Ontario</span>
+        <span class="eyebrow">A HACKATHON FOR MAKERS & MISCHIEF</span>
 
-        <h1>HAJRAH <span>SIDDIQUI</span></h1>
+        <h1>SCRAPYARD <span>TORONTO</span></h1>
 
-        <p class="hero-subtitle">
-          Computer & Electrical Engineering Portfolio
-        </p>
+        <p class="hero-subtitle">Build stupid s#!t. Get stupid prizes.</p>
+
+        <div class="date-strip">TORONTO · MARCH 15–16</div>
 
         <div class="hero-actions">
-          <a class="button pink" href="#schedule">CONTACT ↓</a>
-          <a class="button pink" href="#about">MY STORY ↓</a>
-          <a class="button pink" href="#projects">MY PROJECTS ↓</a>
+          <a class="button yellow" href="https://forms.hackclub.com/scrapyard-signup?event=toronto" target="_blank" rel="noreferrer">SIGN UP NOW ↗</a>
+          <a class="button pink" href="#about">WHAT IS THIS? ↓</a>
         </div>
       </div>
     </section>
 
     <div class="paper-edge" aria-hidden="true"></div>
 
-    <!-- MY STORY PAGE -->
     <section class="section paper" id="about">
       <div class="section-inner">
 
-        <h2 class="section-title">My Story :)</h2>
+        <h2 class="section-title">WHAT IS SCRAPYARD TORONTO?</h2>
 
         <div class="about-grid">
+          <div class="about-art" aria-hidden="true">🛠️💡</div>
 
-          <!-- LEFT SIDE: SIX IMAGES -->
-          <div class="story-gallery">
-
-            <img
-              class="story-image"
-              src="images/image4.png"
-              alt="Story photo 1"
-            >
-
-            <img
-              class="story-image"
-              src="images/image5.png"
-              alt="Story photo 2"
-            >
-
-            <img
-              class="story-image"
-              src="images/image6.png"
-              alt="Story photo 3"
-            >
-
-            <img
-              class="story-image"
-              src="images/image7.png"
-              alt="Story photo 4"
-            >
-
-            <img
-              class="story-image"
-              src="images/image8.png"
-              alt="Story photo 5"
-            >
-
-            <img
-              class="story-image"
-              src="images/image9.png"
-              alt="Story photo 6"
-            >
-            <img
-              class="story-image"
-              src="images/image10.png"
-              alt="Story photo 7"
-            >
-            <img
-              class="story-image"
-              src="images/image11.png"
-              alt="Story photo 8"
-            >
-            <img
-              class="story-image"
-              src="images/image12.png"
-              alt="Story photo 9"
-            >
-            <img
-              class="story-image"
-              src="images/image13.png"
-              alt="Story photo 10"
-            >
-            <img
-              class="story-image"
-              src="images/image14.png"
-              alt="Story photo 11"
-            >
-            <img
-              class="story-image"
-              src="images/image15.png"
-              alt="Story photo 12"
-            >
-
-          </div>
-
-          <!-- RIGHT SIDE: YOUR EXISTING STORY TEXT -->
           <article class="doodle-card">
+            <h3>Make something wonderfully weird.</h3>
 
-            <h3>It all started in g10...</h3>
+            <p>Scrapyard Toronto is a hackathon for high-school students in Toronto. Bring an idea, experiment, build something, and have fun doing it. The best projects don't have to be useful — they just have to be yours.</p>
 
-            <p>
-              I will never forget my first coding class. I stepped into that room intimidated, confused, and filled with a lonely feeling like I didn't belong. All of those kids seemed like they knew what they were doing and had averages much higher than mine, from that point I gave up. I ended up recieving a 62% final in that course.
-            </p>
-
-            <p>
-              I just admitted defeat without even trying, that following year I had to take a similar course again (for g11) because this time my course selection mattered for my major. I remember one night, my friend called me crying once, and it was about a project that I did similar in the same class I got the 62%. When I opened her project, I realized that I knew more than I thought, I could actually understand what to do, and what's really funny is that we actually added way more than what was needed from the requirements. That feeling I got every single time that code ran and the compiler received it as clear (even rn I'm getting goosebumps) was something I never wanted to stop. No matter how much it annoyed and pissed me off on receiving error after error, nothing made me stop. I never felt so satisfied in my life, the satisfaction I had with fixing that bug, the praise I got. It was so surreal to me that I thought at some point I was just too stupid to code. How could I think that when I just overcame one of my biggest doubts. I started experimenting more, discovering more, started using my imagination and actually seeing what I could create.
-            </p>
-
-            <p>
-              That year was a big year, I ended up getting 100% for the g11 class but it was also when I started getting into hackathons. I loved participating but managing and organizing was my favourite, I found the entire experience so addicting, the fact that I was old enough to talk to all these big people from these giant tech companies for partnerships, the fact that I was capable to host and bring free events to so many kids my age. I didn't ever wanna stop. I remember when I got admitted to UofT I didn't even wanna imagine it because it felt like a mistake, this university has opened up doors that have allowed me to continue my passion.
-            </p>
-
-            <p>
-              Struggle is something that is unavoidable, I thought when I got to university I would just continue to excel in my code and my tech journey, but I ended up having a really difficult start in the transition phase. This is not the end.
-            </p>
-
-            <p>
-              This portfolio I made isn't just about my projects, it's about my journey. The road doesn't stop here, it begins, I hope you enjoy. Thank you.
-            </p>
-
+            <p>Never coded before? That's okay. Come curious, try something new, and make something you're excited to show off.</p>
           </article>
         </div>
+
+        <div class="info-row">
+          <article class="info-card">
+            <div class="icon">🎨</div>
+            <h3>Make anything</h3>
+            <p>Games, apps, websites, hardware, art, or an idea nobody has thought of yet.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="icon">🧑‍💻</div>
+            <h3>All skill levels</h3>
+            <p>Beginners are welcome. Learn as you go, ask questions, and get help along the way.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="icon">🤝</div>
+            <h3>Build together</h3>
+            <p>Meet other creative people, share ideas, and turn a fun idea into a real project.</p>
+          </article>
+        </div>
+
       </div>
     </section>
 
-    <!-- SCHEDULE PAGE -->
     <section class="section teal-section" id="schedule">
       <div class="section-inner">
 
         <h2 class="section-title">WHAT'S HAPPENING?</h2>
 
-        <p class="section-lead">
-          A full day (and then some) of making, experimenting, learning, and showing off what you built.
-        </p>
+        <p class="section-lead">A full day (and then some) of making, experimenting, learning, and showing off what you built.</p>
 
         <div class="schedule" aria-label="Event schedule">
-
           <div class="schedule-row">
             <strong>Doors open</strong>
             <span>To be announced</span>
@@ -686,46 +590,31 @@
             <strong>Closing ceremony</strong>
             <span>To be announced</span>
           </div>
-
         </div>
 
-        <p class="schedule-note">
-          The detailed schedule will be posted closer to the event. Check back for updates!
-        </p>
+        <p class="schedule-note">The detailed schedule will be posted closer to the event. Check back for updates!</p>
 
       </div>
     </section>
 
-    <!-- PROJECTS PAGE -->
-    <section class="section paper" id="projects">
+    <section class="section paper">
       <div class="section-inner">
 
         <h2 class="section-title">CAN'T MAKE IT TO TORONTO?</h2>
 
         <div class="global-card">
-
           <div class="globe" aria-hidden="true">🌎</div>
 
           <h3>Find a hackathon near you</h3>
 
-          <p>
-            Scrapyard events bring makers together in different places. If Toronto doesn't work for you, explore other Hack Club events and find another way to build something cool.
-          </p>
+          <p>Scrapyard events bring makers together in different places. If Toronto doesn't work for you, explore other Hack Club events and find another way to build something cool.</p>
 
-          <a
-            class="button"
-            href="https://hackathons.hackclub.com/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            EXPLORE HACK CLUB EVENTS ↗
-          </a>
-
+          <a class="button" href="https://hackathons.hackclub.com/" target="_blank" rel="noreferrer">EXPLORE HACK CLUB EVENTS ↗</a>
         </div>
+
       </div>
     </section>
 
-    <!-- FAQ PAGE -->
     <section class="section paper" id="faq" style="padding-top:20px">
       <div class="section-inner">
 
@@ -777,47 +666,26 @@
       </div>
     </section>
 
-    <!-- CLOSING SECTION -->
     <section class="closing">
-
       <h2>GOT AN IDEA? MAKE IT REAL.</h2>
 
-      <p>
-        Bring your curiosity, your laptop, and your most wonderfully chaotic idea. We'll see you in Toronto!
-      </p>
+      <p>Bring your curiosity, your laptop, and your most wonderfully chaotic idea. We'll see you in Toronto!</p>
 
-      <a
-        class="button"
-        href="https://forms.hackclub.com/scrapyard-signup?event=toronto"
-        target="_blank"
-        rel="noreferrer"
-      >
-        SIGN UP FOR TORONTO ↗
-      </a>
-
+      <a class="button" href="https://forms.hackclub.com/scrapyard-signup?event=toronto" target="_blank" rel="noreferrer">SIGN UP FOR TORONTO ↗</a>
     </section>
 
   </main>
 
   <footer>
-
-    <strong>HAJRAH SIDDIQUI</strong>
-    <br>
-
+    <strong>SCRAPYARD TORONTO</strong><br>
     Made with ♡ by makers, for makers.
 
     <div class="tiny">
-
       <a href="https://hackclub.com/" target="_blank" rel="noreferrer">Hack Club</a> ·
-
       <a href="https://hackclub.com/slack" target="_blank" rel="noreferrer">Slack</a> ·
-
       <a href="https://hackclub.com/hackathons" target="_blank" rel="noreferrer">Hackathons</a>
-
     </div>
-
   </footer>
 
 </body>
 </html>
-
