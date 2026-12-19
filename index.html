@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#267c76">
-  <meta name="description" content="Scrapyard Toronto — a creative, beginner-friendly hackathon for high-school students.">
-  <title>Scrapyard Toronto</title>
+  <meta name="description" content="Hajrah Siddiqui — Computer and Electrical Engineering Portfolio.">
+  <title>Hajrah Siddiqui | Portfolio</title>
 
   <style>
     :root {
@@ -21,6 +21,7 @@
     }
 
     * { box-sizing: border-box; }
+
     html { scroll-behavior: smooth; }
 
     body {
@@ -60,7 +61,7 @@
       gap: 8px;
     }
 
-    /* ALL BUTTONS: WHITE BACKGROUND, BLACK TEXT */
+    /* WHITE BUTTONS WITH BLACK TEXT */
     .nav a, .button {
       display: inline-block;
       padding: 11px 17px;
@@ -88,7 +89,7 @@
       color: #000000;
     }
 
-    /* MAIN HERO BACKGROUND: IMAGE 1 */
+    /* HERO */
     .hero {
       min-height: 760px;
       min-height: min(900px, 100svh);
@@ -107,11 +108,9 @@
       z-index: 1;
     }
 
-    /* WHITE TORONTO, ONTARIO BAR */
     .eyebrow {
       display: inline-block;
       background: #ffffff;
-      background-image: none;
       color: #000000;
       border: 2px solid var(--ink);
       border-radius: 6px;
@@ -123,7 +122,6 @@
       box-shadow: 4px 4px 0 var(--ink);
     }
 
-    /* NAME: WHITE WITH PINK SHADOW */
     h1 {
       margin: 24px 0 12px;
       color: #ffffff;
@@ -141,13 +139,11 @@
       color: #ffffff;
     }
 
-    /* WHITE PORTFOLIO TITLE BAR */
     .hero-subtitle {
       max-width: 620px;
       margin: 30px auto 22px;
       padding: 20px 24px;
       background: #ffffff;
-      background-image: none;
       color: #000000;
       border: 2px solid var(--ink);
       box-shadow: var(--shadow);
@@ -156,13 +152,11 @@
       transform: rotate(1deg);
     }
 
-    /* WHITE DATE BAR */
     .date-strip {
       display: inline-block;
       margin: 10px auto 28px;
       padding: 13px 25px;
       background: #ffffff;
-      background-image: none;
       color: #000000;
       border: 2px solid var(--ink);
       box-shadow: 5px 5px 0 var(--ink);
@@ -209,11 +203,10 @@
     }
 
     .section-inner {
-      width: min(1100px, 100%);
+      width: min(1250px, 100%);
       margin: 0 auto;
     }
 
-    /* CHANGED: WHITE TITLE BOX WITH BLACK TEXT */
     .section-title {
       width: fit-content;
       max-width: 100%;
@@ -230,26 +223,58 @@
       transform: rotate(-1deg);
     }
 
+    /* STORY LAYOUT: SIX IMAGES LEFT, TEXTBOX RIGHT */
     .about-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      align-items: center;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      align-items: start;
       gap: 35px;
     }
 
-    /* CHANGED: WHITE CARD WITH BLACK TEXT */
-    .doodle-card {
-      max-width: 850px;
+    /* SIX-IMAGE GALLERY */
+    .story-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
       width: 100%;
-      margin: 0 auto;
+    }
+
+    .story-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .story-image:nth-child(odd) {
+      transform: rotate(-1.5deg);
+    }
+
+    .story-image:nth-child(even) {
+      transform: rotate(1.5deg);
+    }
+
+    .story-image:hover {
+      transform: scale(1.035) rotate(0deg);
+      box-shadow: 7px 7px 0 var(--ink);
+      z-index: 2;
+    }
+
+    /* STORY TEXTBOX ON THE RIGHT */
+    .doodle-card {
+      width: 100%;
       padding: 30px;
       background: #ffffff;
       color: #000000;
       border: 2px solid var(--ink);
       box-shadow: var(--shadow);
-      transform: rotate(-2deg);
-      font-size: clamp(1.15rem, 2.3vw, 1.45rem);
-      line-height: 1.55;
+      transform: rotate(-1deg);
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      line-height: 1.7;
     }
 
     .doodle-card h3 {
@@ -258,8 +283,6 @@
       text-decoration: underline wavy;
       text-decoration-thickness: 3px;
     }
-
-    /* REMOVED THE HAMMER AND LIGHTBULB ART */
 
     .info-row {
       display: grid;
@@ -357,8 +380,17 @@
       box-shadow: 4px 4px 0 rgba(0,0,0,.2);
     }
 
-    summary { cursor: pointer; font-size: 1.1rem; font-weight: 950; }
-    details p { margin: 15px 0 0; line-height: 1.6; }
+    summary {
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 950;
+    }
+
+    details p {
+      margin: 15px 0 0;
+      line-height: 1.6;
+    }
+
     details a { font-weight: 800; }
 
     .closing {
@@ -394,6 +426,23 @@
     footer a { color: white; font-weight: 800; }
     .tiny { font-size: .9rem; opacity: .85; }
 
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 850px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-gallery {
+        max-width: 650px;
+        margin: 0 auto;
+      }
+
+      .doodle-card {
+        max-width: 850px;
+        margin: 0 auto;
+      }
+    }
+
     @media (max-width: 760px) {
       .topbar {
         top: 12px;
@@ -402,18 +451,49 @@
         align-items: flex-start;
       }
 
-      .brand { font-size: .85rem; max-width: 100px; }
+      .brand {
+        font-size: .85rem;
+        max-width: 100px;
+      }
+
       .nav { gap: 6px; }
-      .nav a { padding: 8px 10px; font-size: .8rem; }
-      .hero { min-height: 760px; padding-top: 130px; }
+
+      .nav a {
+        padding: 8px 10px;
+        font-size: .8rem;
+      }
+
+      .hero {
+        min-height: 760px;
+        padding-top: 130px;
+      }
+
       .star-one { left: 2%; top: 22%; }
       .star-two { right: 2%; top: 18%; }
       .star-three { left: 3%; bottom: 5%; }
       .star-four { right: 3%; bottom: 5%; }
-      .about-grid { grid-template-columns: 1fr; gap: 20px; }
+
       .info-row { grid-template-columns: 1fr; }
       .faq-grid { grid-template-columns: 1fr; }
       .section { padding: 58px 17px; }
+
+      .doodle-card {
+        padding: 22px;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .story-gallery { gap: 10px; }
+
+      .story-image {
+        border-width: 1.5px;
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+
+      .section-title {
+        padding: 12px 16px;
+      }
     }
   </style>
 </head>
@@ -421,6 +501,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#top">Hajrah<br>Siddiqui</a>
+
     <nav class="nav" aria-label="Main navigation">
       <a class="nav-cta" href="https://github.com/HajrahSiddiqui" target="_blank" rel="noreferrer">GitHub ↗</a>
       <a class="nav-cta" href="https://www.linkedin.com/in/hajrah-siddiqui-2493ba31a/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
@@ -428,11 +509,17 @@
   </header>
 
   <main id="top">
+
+    <!-- FIRST PAGE -->
     <section class="hero">
       <div class="hero-inner">
         <span class="eyebrow">Toronto, Ontario</span>
+
         <h1>HAJRAH <span>SIDDIQUI</span></h1>
-        <p class="hero-subtitle">Computer & Electrical Engineering Portfolio</p>
+
+        <p class="hero-subtitle">
+          Computer & Electrical Engineering Portfolio
+        </p>
 
         <div class="hero-actions">
           <a class="button pink" href="#schedule">CONTACT ↓</a>
@@ -444,88 +531,263 @@
 
     <div class="paper-edge" aria-hidden="true"></div>
 
+    <!-- MY STORY PAGE -->
     <section class="section paper" id="about">
       <div class="section-inner">
-        <h2 class="section-title">My Story :) </h2>
+
+        <h2 class="section-title">My Story :)</h2>
 
         <div class="about-grid">
+
+          <!-- LEFT SIDE: SIX IMAGES -->
+          <div class="story-gallery">
+
+            <img
+              class="story-image"
+              src="images/image4.png"
+              alt="Story photo 1"
+            >
+
+            <img
+              class="story-image"
+              src="images/image5.png"
+              alt="Story photo 2"
+            >
+
+            <img
+              class="story-image"
+              src="images/image6.png"
+              alt="Story photo 3"
+            >
+
+            <img
+              class="story-image"
+              src="images/image7.png"
+              alt="Story photo 4"
+            >
+
+            <img
+              class="story-image"
+              src="images/image8.png"
+              alt="Story photo 5"
+            >
+
+            <img
+              class="story-image"
+              src="images/image9.png"
+              alt="Story photo 6"
+            >
+
+          </div>
+
+          <!-- RIGHT SIDE: YOUR EXISTING STORY TEXT -->
           <article class="doodle-card">
+
             <h3>It all started in g10...</h3>
-            <p>I will never forget my first coding class. I stepped into that room intimidated, confused, and filled with a lonely feeling like I didn't belong. All of those kids seemed like they knew what they were doing and had averages much higher than mine, from that point I gave up. I ended up recieving a 62% final in that course.</p>
-            <p>I just admitted defeat without even trying, that following year I had to take a similar course again (for g11) because this time my course selection mattered for my major. I remember one night, my friend called me crying once, and it was about a project that I did similar in the same class I got the 62%. When I opened her project, I realized that I knew more than I thought, I could actually understand what to do, and what's really funny is that we actually added way more than what was needed from the requirements. That feeling I got every single time that code ran and the compiler received it as clear (even rn I'm getting goosebumps) was something I never wanted to stop. No matter how much it annoyed and pissed me off on receiving error after error, nothing made me stop. I never felt so satisfied in my life, the satisfaction I had with fixing that bug, the praise I got. It was so surreal to me that I thought at some point I was just too stupid to code. How could I think that when I just overcame one of my biggest doubts. I started experimenting more, discovering more, started using my imagination and actually seeing what I could create.</p>
-            <p>That year was a big year, I ended up getting 100% for the g11 class but it was also when I started getting into hackathons. I loved participating but managing and organizing was my favourite, I found the entire experience so addicting, the fact that I was old enough to talk to all these big people from these giant tech companies for partnerships, the fact that I was capable to host and bring free events to so many kids my age. I didn't ever wanna stop. I remember when I got admitted to UofT I didn't even wanna imagine it because it felt like a mistake, this university has opened up doors that have allowed me to continue my passion.</p>
-            <p>Struggle is something that is unavoidable, I thought when I got to university I would just continue to excel in my code and my tech journey, but I ended up having a really difficult start in the transition phase. This is not the end. </p>
-            <p>This portfolio I made isn't just about my projects, it's about my journey. The road doesn't stop here, it begins, I hope you enjoy. Thank you.</p>
+
+            <p>
+              I will never forget my first coding class. I stepped into that room intimidated, confused, and filled with a lonely feeling like I didn't belong. All of those kids seemed like they knew what they were doing and had averages much higher than mine, from that point I gave up. I ended up recieving a 62% final in that course.
+            </p>
+
+            <p>
+              I just admitted defeat without even trying, that following year I had to take a similar course again (for g11) because this time my course selection mattered for my major. I remember one night, my friend called me crying once, and it was about a project that I did similar in the same class I got the 62%. When I opened her project, I realized that I knew more than I thought, I could actually understand what to do, and what's really funny is that we actually added way more than what was needed from the requirements. That feeling I got every single time that code ran and the compiler received it as clear (even rn I'm getting goosebumps) was something I never wanted to stop. No matter how much it annoyed and pissed me off on receiving error after error, nothing made me stop. I never felt so satisfied in my life, the satisfaction I had with fixing that bug, the praise I got. It was so surreal to me that I thought at some point I was just too stupid to code. How could I think that when I just overcame one of my biggest doubts. I started experimenting more, discovering more, started using my imagination and actually seeing what I could create.
+            </p>
+
+            <p>
+              That year was a big year, I ended up getting 100% for the g11 class but it was also when I started getting into hackathons. I loved participating but managing and organizing was my favourite, I found the entire experience so addicting, the fact that I was old enough to talk to all these big people from these giant tech companies for partnerships, the fact that I was capable to host and bring free events to so many kids my age. I didn't ever wanna stop. I remember when I got admitted to UofT I didn't even wanna imagine it because it felt like a mistake, this university has opened up doors that have allowed me to continue my passion.
+            </p>
+
+            <p>
+              Struggle is something that is unavoidable, I thought when I got to university I would just continue to excel in my code and my tech journey, but I ended up having a really difficult start in the transition phase. This is not the end.
+            </p>
+
+            <p>
+              This portfolio I made isn't just about my projects, it's about my journey. The road doesn't stop here, it begins, I hope you enjoy. Thank you.
+            </p>
+
           </article>
         </div>
-
       </div>
     </section>
 
+    <!-- SCHEDULE PAGE -->
     <section class="section teal-section" id="schedule">
       <div class="section-inner">
+
         <h2 class="section-title">WHAT'S HAPPENING?</h2>
-        <p class="section-lead">A full day (and then some) of making, experimenting, learning, and showing off what you built.</p>
+
+        <p class="section-lead">
+          A full day (and then some) of making, experimenting, learning, and showing off what you built.
+        </p>
 
         <div class="schedule" aria-label="Event schedule">
-          <div class="schedule-row"><strong>Doors open</strong><span>To be announced</span></div>
-          <div class="schedule-row"><strong>Opening ceremony</strong><span>To be announced</span></div>
-          <div class="schedule-row"><strong>Start building</strong><span>To be announced</span></div>
-          <div class="schedule-row"><strong>Workshops & activities</strong><span>To be announced</span></div>
-          <div class="schedule-row"><strong>Food & hangout time</strong><span>To be announced</span></div>
-          <div class="schedule-row"><strong>Project demos</strong><span>To be announced</span></div>
-          <div class="schedule-row"><strong>Closing ceremony</strong><span>To be announced</span></div>
+
+          <div class="schedule-row">
+            <strong>Doors open</strong>
+            <span>To be announced</span>
+          </div>
+
+          <div class="schedule-row">
+            <strong>Opening ceremony</strong>
+            <span>To be announced</span>
+          </div>
+
+          <div class="schedule-row">
+            <strong>Start building</strong>
+            <span>To be announced</span>
+          </div>
+
+          <div class="schedule-row">
+            <strong>Workshops & activities</strong>
+            <span>To be announced</span>
+          </div>
+
+          <div class="schedule-row">
+            <strong>Food & hangout time</strong>
+            <span>To be announced</span>
+          </div>
+
+          <div class="schedule-row">
+            <strong>Project demos</strong>
+            <span>To be announced</span>
+          </div>
+
+          <div class="schedule-row">
+            <strong>Closing ceremony</strong>
+            <span>To be announced</span>
+          </div>
+
         </div>
 
-        <p class="schedule-note">The detailed schedule will be posted closer to the event. Check back for updates!</p>
+        <p class="schedule-note">
+          The detailed schedule will be posted closer to the event. Check back for updates!
+        </p>
+
       </div>
     </section>
 
+    <!-- PROJECTS PAGE -->
     <section class="section paper" id="projects">
       <div class="section-inner">
+
         <h2 class="section-title">CAN'T MAKE IT TO TORONTO?</h2>
 
         <div class="global-card">
+
           <div class="globe" aria-hidden="true">🌎</div>
+
           <h3>Find a hackathon near you</h3>
-          <p>Scrapyard events bring makers together in different places. If Toronto doesn't work for you, explore other Hack Club events and find another way to build something cool.</p>
-          <a class="button" href="https://hackathons.hackclub.com/" target="_blank" rel="noreferrer">EXPLORE HACK CLUB EVENTS ↗</a>
+
+          <p>
+            Scrapyard events bring makers together in different places. If Toronto doesn't work for you, explore other Hack Club events and find another way to build something cool.
+          </p>
+
+          <a
+            class="button"
+            href="https://hackathons.hackclub.com/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            EXPLORE HACK CLUB EVENTS ↗
+          </a>
+
         </div>
       </div>
     </section>
 
+    <!-- FAQ PAGE -->
     <section class="section paper" id="faq" style="padding-top:20px">
       <div class="section-inner">
+
         <h2 class="section-title">FREQUENTLY ASKED QUESTIONS</h2>
 
         <div class="faq-grid">
-          <details><summary>Who can participate?</summary><p>The original event information welcomes high-school and upper-middle-school-aged students. Check the registration page for current eligibility details.</p></details>
-          <details><summary>Does it cost anything?</summary><p>The original event information describes the event as free, with food and swag included. Confirm the latest details on the registration page.</p></details>
-          <details><summary>What should I bring?</summary><p>Bring your laptop, charger, and an open mind. For an overnight event, bring toiletries and a sleeping bag. If you're making a hardware project, bring the tools you'll need.</p></details>
-          <details><summary>I'm new to coding. Can I come?</summary><p>Absolutely! This event is intended for creators of different skill levels. You can learn, experiment, and ask for help as you go.</p></details>
-          <details><summary>What can I make?</summary><p>Anything you can dream up: games, apps, websites, hardware, creative tools, or a wonderfully silly invention. Be imaginative!</p></details>
-          <details><summary>What if my parent or guardian has questions?</summary><p>Have them review the registration information and contact the event organizers through the official Hack Club channels before registering.</p></details>
-          <details><summary>Where is the event?</summary><p>The event is in Toronto. The venue address has not been added to this page yet; check the registration details for the confirmed location.</p></details>
-          <details><summary>How do I get in touch?</summary><p>For event-specific questions, use the contact information provided on the official registration page.</p></details>
+
+          <details>
+            <summary>Who can participate?</summary>
+            <p>The original event information welcomes high-school and upper-middle-school-aged students. Check the registration page for current eligibility details.</p>
+          </details>
+
+          <details>
+            <summary>Does it cost anything?</summary>
+            <p>The original event information describes the event as free, with food and swag included. Confirm the latest details on the registration page.</p>
+          </details>
+
+          <details>
+            <summary>What should I bring?</summary>
+            <p>Bring your laptop, charger, and an open mind. For an overnight event, bring toiletries and a sleeping bag. If you're making a hardware project, bring the tools you'll need.</p>
+          </details>
+
+          <details>
+            <summary>I'm new to coding. Can I come?</summary>
+            <p>Absolutely! This event is intended for creators of different skill levels. You can learn, experiment, and ask for help as you go.</p>
+          </details>
+
+          <details>
+            <summary>What can I make?</summary>
+            <p>Anything you can dream up: games, apps, websites, hardware, creative tools, or a wonderfully silly invention. Be imaginative!</p>
+          </details>
+
+          <details>
+            <summary>What if my parent or guardian has questions?</summary>
+            <p>Have them review the registration information and contact the event organizers through the official Hack Club channels before registering.</p>
+          </details>
+
+          <details>
+            <summary>Where is the event?</summary>
+            <p>The event is in Toronto. The venue address has not been added to this page yet; check the registration details for the confirmed location.</p>
+          </details>
+
+          <details>
+            <summary>How do I get in touch?</summary>
+            <p>For event-specific questions, use the contact information provided on the official registration page.</p>
+          </details>
+
         </div>
       </div>
     </section>
 
+    <!-- CLOSING SECTION -->
     <section class="closing">
+
       <h2>GOT AN IDEA? MAKE IT REAL.</h2>
-      <p>Bring your curiosity, your laptop, and your most wonderfully chaotic idea. We'll see you in Toronto!</p>
-      <a class="button" href="https://forms.hackclub.com/scrapyard-signup?event=toronto" target="_blank" rel="noreferrer">SIGN UP FOR TORONTO ↗</a>
+
+      <p>
+        Bring your curiosity, your laptop, and your most wonderfully chaotic idea. We'll see you in Toronto!
+      </p>
+
+      <a
+        class="button"
+        href="https://forms.hackclub.com/scrapyard-signup?event=toronto"
+        target="_blank"
+        rel="noreferrer"
+      >
+        SIGN UP FOR TORONTO ↗
+      </a>
+
     </section>
+
   </main>
 
   <footer>
-    <strong>HAJRAH SIDDIQUI</strong><br>
+
+    <strong>HAJRAH SIDDIQUI</strong>
+    <br>
+
     Made with ♡ by makers, for makers.
+
     <div class="tiny">
+
       <a href="https://hackclub.com/" target="_blank" rel="noreferrer">Hack Club</a> ·
+
       <a href="https://hackclub.com/slack" target="_blank" rel="noreferrer">Slack</a> ·
+
       <a href="https://hackclub.com/hackathons" target="_blank" rel="noreferrer">Hackathons</a>
+
     </div>
+
   </footer>
+
 </body>
 </html>
+
