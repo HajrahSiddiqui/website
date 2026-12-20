@@ -272,6 +272,16 @@
       box-shadow: 5px 5px 0 var(--ink);
       transition: transform .2s ease, box-shadow .2s ease;
     }
+    /* CERTIFICATIONS PHOTO SIZE */
+    .certification-image {
+      width: 100%;
+      height: 500px;       /* Increase or decrease photo height here */
+      object-fit: contain; /* Shows the entire certificate */
+      display: block;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
 
     .story-image:nth-child(odd) { transform: rotate(-1.5deg); }
     .story-image:nth-child(even) { transform: rotate(1.5deg); }
@@ -655,7 +665,7 @@
           <!-- LEFT SIDE: PROJECT IMAGES -->
           <div class="story-gallery">
 
-            <img class="story-image" src="images/image16.png" alt="Project management photo 1">
+            <img class="certification-image" src="images/image16.png" alt="MATLAB OnRAMP Certificate">
 
           </div>
 
