@@ -20,7 +20,6 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -88,7 +87,7 @@
       color: #000000;
     }
 
-    /* HERO */
+    /* FIRST PAGE BACKGROUND: IMAGE 1 */
     .hero {
       min-height: 760px;
       min-height: min(900px, 100svh);
@@ -197,19 +196,25 @@
 
     .section { padding: 78px 22px; }
 
+    /* DEFAULT BACKGROUND FOR PAPER SECTIONS */
     .paper {
       background: url("./images/image3.png") center center / cover no-repeat;
+    }
 
-      /* INDIVIDUAL PROJECT SECTION BACKGROUNDS */
-      
-      .project-one {
-        background: url("./images/image16.png") center center / cover no-repeat;
-      }
-      
-      .project-two {
-        background: url("./images/image17.png") center center / cover no-repeat;
-      }
-            
+    /* PAGE 4: PROJECT MANAGEMENT & LEADERSHIP */
+    .paper.project-one {
+      background-image: url("./images/image16.png");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    /* PAGE 5: TECHNICAL ENGINEERING */
+    .paper.project-two {
+      background-image: url("./images/image17.png");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
     }
 
     .section-inner {
@@ -233,7 +238,7 @@
       transform: rotate(-1deg);
     }
 
-    /* STORY LAYOUT: SIX IMAGES LEFT, TEXTBOX RIGHT */
+    /* STORY LAYOUT: IMAGES LEFT, TEXTBOX RIGHT */
     .about-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -241,7 +246,6 @@
       gap: 35px;
     }
 
-    /* SIX-IMAGE GALLERY */
     .story-gallery {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -260,13 +264,8 @@
       transition: transform .2s ease, box-shadow .2s ease;
     }
 
-    .story-image:nth-child(odd) {
-      transform: rotate(-1.5deg);
-    }
-
-    .story-image:nth-child(even) {
-      transform: rotate(1.5deg);
-    }
+    .story-image:nth-child(odd) { transform: rotate(-1.5deg); }
+    .story-image:nth-child(even) { transform: rotate(1.5deg); }
 
     .story-image:hover {
       transform: scale(1.035) rotate(0deg);
@@ -274,7 +273,6 @@
       z-index: 2;
     }
 
-    /* STORY TEXTBOX ON THE RIGHT */
     .doodle-card {
       width: 100%;
       padding: 30px;
@@ -327,47 +325,41 @@
       line-height: 1.5;
     }
 
+    /* CONTACT TABLE: WHITE BACKGROUND, BLACK TEXT */
     .schedule {
       max-width: 780px;
       margin: 0 auto;
       padding: 30px clamp(18px, 5vw, 48px);
-    
-      /* WHITE TABLE, BLACK TEXT */
       background: #ffffff !important;
       background-image: none !important;
       color: #000000 !important;
-    
       border: 2px solid #000000;
       box-shadow: 9px 10px 0 rgba(0, 0, 0, .25);
     }
-    
+
     .schedule-row {
       min-height: 54px;
       display: grid;
       grid-template-columns: 1fr auto;
       align-items: center;
       gap: 20px;
-    
       background: #ffffff !important;
       color: #000000 !important;
-    
       border-bottom: 2px dotted #000000;
     }
-    
-    .schedule-row:last-child {
-      border-bottom: 0;
-    }
-    
+
+    .schedule-row:last-child { border-bottom: 0; }
+
     .schedule-row strong {
       font-size: 1.15rem;
       color: #000000 !important;
     }
-    
+
     .schedule-row span {
       font-weight: 850;
       color: #000000 !important;
     }
-    
+
     .schedule-note {
       text-align: center;
       margin: 24px 0 0;
@@ -563,78 +555,25 @@
 
         <div class="about-grid">
 
-          <!-- LEFT SIDE: SIX IMAGES -->
+          <!-- LEFT SIDE: STORY IMAGES -->
           <div class="story-gallery">
 
-            <img
-              class="story-image"
-              src="images/image4.png"
-              alt="Story photo 1"
-            >
-
-            <img
-              class="story-image"
-              src="images/image5.png"
-              alt="Story photo 2"
-            >
-
-            <img
-              class="story-image"
-              src="images/image6.png"
-              alt="Story photo 3"
-            >
-
-            <img
-              class="story-image"
-              src="images/image7.png"
-              alt="Story photo 4"
-            >
-
-            <img
-              class="story-image"
-              src="images/image8.png"
-              alt="Story photo 5"
-            >
-
-            <img
-              class="story-image"
-              src="images/image9.png"
-              alt="Story photo 6"
-            >
-            <img
-              class="story-image"
-              src="images/image10.png"
-              alt="Story photo 7"
-            >
-            <img
-              class="story-image"
-              src="images/image11.png"
-              alt="Story photo 8"
-            >
-            <img
-              class="story-image"
-              src="images/image12.png"
-              alt="Story photo 9"
-            >
-            <img
-              class="story-image"
-              src="images/image13.png"
-              alt="Story photo 10"
-            >
-            <img
-              class="story-image"
-              src="images/image14.png"
-              alt="Story photo 11"
-            >
-            <img
-              class="story-image"
-              src="images/image15.png"
-              alt="Story photo 12"
-            >
+            <img class="story-image" src="images/image4.png" alt="Story photo 1">
+            <img class="story-image" src="images/image5.png" alt="Story photo 2">
+            <img class="story-image" src="images/image6.png" alt="Story photo 3">
+            <img class="story-image" src="images/image7.png" alt="Story photo 4">
+            <img class="story-image" src="images/image8.png" alt="Story photo 5">
+            <img class="story-image" src="images/image9.png" alt="Story photo 6">
+            <img class="story-image" src="images/image10.png" alt="Story photo 7">
+            <img class="story-image" src="images/image11.png" alt="Story photo 8">
+            <img class="story-image" src="images/image12.png" alt="Story photo 9">
+            <img class="story-image" src="images/image13.png" alt="Story photo 10">
+            <img class="story-image" src="images/image14.png" alt="Story photo 11">
+            <img class="story-image" src="images/image15.png" alt="Story photo 12">
 
           </div>
 
-          <!-- RIGHT SIDE: YOUR EXISTING STORY TEXT -->
+          <!-- RIGHT SIDE: STORY TEXT -->
           <article class="doodle-card">
 
             <h3>It all started in g10...</h3>
@@ -664,7 +603,7 @@
       </div>
     </section>
 
-    <!-- SCHEDULE PAGE -->
+    <!-- CONTACT PAGE -->
     <section class="section teal-section" id="schedule">
       <div class="section-inner">
 
@@ -674,7 +613,7 @@
           Feel free to reach out! I am always up for a coffee chat + a zoom meeting.
         </p>
 
-        <div class="schedule" aria-label="Event schedule">
+        <div class="schedule" aria-label="Contact information">
 
           <div class="schedule-row">
             <strong>Email</strong>
@@ -683,59 +622,48 @@
 
           <div class="schedule-row">
             <strong>Phone Number</strong>
-            <span>(+1) 905-749-0356 </span>
+            <span>(+1) 905-749-0356</span>
           </div>
 
           <div class="schedule-row">
             <strong>Location</strong>
             <span>Greater Toronto Area</span>
           </div>
-          
-    </section>
-
-    <!-- PROJECT 1 -->
-    <section class="section paper project-one" id="projects">
-      <div class="section-inner">
-
-        <h2 class="section-title">01. Project Management & Leadership</h2>
 
         </div>
       </div>
     </section>
 
-    <!-- PROJECT 2 -->
-    <section class="section paper project-two" id="faq" style="padding-top:20px">
+    <!-- PAGE 4: PROJECT MANAGEMENT & LEADERSHIP -->
+    <section class="section paper project-one" id="projects">
       <div class="section-inner">
+        <h2 class="section-title">01. Project Management & Leadership</h2>
+      </div>
+    </section>
 
+    <!-- PAGE 5: TECHNICAL ENGINEERING -->
+    <section class="section paper project-two" id="technical-engineering" style="padding-top:20px">
+      <div class="section-inner">
         <h2 class="section-title">02. Technical Engineering</h2>
-
-        </div>
       </div>
     </section>
 
     <!-- PROJECT 3 -->
-    <section class="section paper" id="faq" style="padding-top:20px">
+    <section class="section paper" id="innovation-projects" style="padding-top:20px">
       <div class="section-inner">
-
         <h2 class="section-title">03. Innovation Projects</h2>
-
-        </div>
       </div>
     </section>
 
     <!-- PROJECT 4 -->
-    <section class="section paper" id="faq" style="padding-top:20px">
+    <section class="section paper" id="research-analysis" style="padding-top:20px">
       <div class="section-inner">
-
         <h2 class="section-title">04. Research & Technical Analysis</h2>
-
-        </div>
       </div>
     </section>
 
     <!-- CLOSING SECTION -->
     <section class="closing">
-
       <h2>GOT AN IDEA? MAKE IT REAL.</h2>
 
       <p>
@@ -750,28 +678,20 @@
       >
         SIGN UP FOR TORONTO ↗
       </a>
-
     </section>
 
   </main>
 
   <footer>
-
     <strong>HAJRAH SIDDIQUI</strong>
     <br>
-
     Made with ♡ by makers, for makers.
 
     <div class="tiny">
-
       <a href="https://hackclub.com/" target="_blank" rel="noreferrer">Hack Club</a> ·
-
       <a href="https://hackclub.com/slack" target="_blank" rel="noreferrer">Slack</a> ·
-
       <a href="https://hackclub.com/hackathons" target="_blank" rel="noreferrer">Hackathons</a>
-
     </div>
-
   </footer>
 
 </body>
